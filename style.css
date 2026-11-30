@@ -479,25 +479,34 @@ footer {
 
 /* FNF-STYLE NOTE RECEPTORS */
 
+/* SCROLLING NOTE TRACKS */
+
 .note-lanes {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 8px;
     width: 100%;
     max-width: 420px;
+    height: 280px;
     margin: 10px auto;
 }
 
 .note-lane {
-    height: 40px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    position: relative;
+    height: 280px;
+    background: transparent;
+    border: none;
+    overflow: hidden;
+}
+
+.receptor {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
     font-size: 34px;
     font-weight: bold;
     color: white;
-    background: transparent;
-    border: none;
 }
 
 <div id="opponent-notes">
