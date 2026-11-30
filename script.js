@@ -310,35 +310,21 @@ function updateStartButton() {
 }
 
 startSongButton.addEventListener("click", () => {
-    const songSelectionScreen = document.getElementById("song-selection-screen");
-    const gameplayScreen = document.getElementById("gameplay-screen");
+
+    const gameplayScreen =
+        document.getElementById("gameplay-screen");
 
     if (!gameplayScreen) {
         alert("Gameplay screen could not be found!");
         return;
     }
 
-    if (songSelectionScreen) {
-        songSelectionScreen.hidden = true;
-    }
-
+    week1SongScreen.hidden = true;
     gameplayScreen.hidden = false;
 
-    console.log("Jellyfish Jam gameplay screen opened!");
-});
-// BACK TO WEEK SELECTION
+    gameState.currentScreen = "gameplay";
+    gameState.isPlaying = true;
 
-backToWeeksButton.addEventListener("click", () => {
-
-    week1SongScreen.hidden = true;
-
-    document.getElementById("story-mode").hidden = false;
-
-    gameState.currentScreen = "story-mode";
+    console.log("Jellyfish Jam started!");
 
 });
-
-// INITIALIZE SONG SELECTION
-
-displayWeek1Songs();
-displayDifficulties();
